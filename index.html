@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mayvana Makeup | Luxe & Élégance</title>
+    <meta name="description" content="Mayvana Makeup — studio privé à Dakar. Maquillage premium pour mariages, shootings et événements. Réservez votre créneau via WhatsApp.">
+    <link rel="canonical" href="https://github.com/ELJAH17/mayvana">
+    <!-- Social / Open Graph -->
+    <meta property="og:title" content="Mayvana Makeup | Luxe & Élégance">
+    <meta property="og:description" content="Studio de maquillage premium à Dakar — Teint lumineux, tenue longue durée et expérience personnalisée.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&q=80&w=1200">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mayvana Makeup | Luxe & Élégance">
+    <meta name="twitter:description" content="Studio de maquillage premium à Dakar — Teint lumineux, tenue longue durée et expérience personnalisée.">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -18,6 +28,7 @@
     </script>
 
     <style>
+        :focus-visible { outline: 3px solid rgba(212,163,115,0.6); outline-offset: 2px; }
         body {
             font-family: 'Inter', sans-serif;
             padding-top: 90px;
@@ -236,7 +247,7 @@
                     Prendre RDV
                 </a>
 
-                <button id="menu-btn" class="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1.5 focus:outline-none z-50" aria-label="Menu">
+                <button id="menu-btn" class="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1.5 focus:outline-none z-50" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false">
                     <span id="hamburger-top" class="w-6 h-0.5 bg-neutral-900 dark:bg-white rounded-full transition-all duration-300 transform origin-center"></span>
                     <span id="hamburger-middle" class="w-6 h-0.5 bg-neutral-900 dark:bg-white rounded-full transition-all duration-300"></span>
                     <span id="hamburger-bottom" class="w-6 h-0.5 bg-neutral-900 dark:bg-white rounded-full transition-all duration-300 transform origin-center"></span>
@@ -245,7 +256,7 @@
         </div>
 
         <!-- Menu Déroulant Mobile -->
-        <div id="mobile-menu" class="fixed inset-0 top-20 bg-neutral-50/98 dark:bg-neutral-950/98 backdrop-blur-xl flex flex-col justify-between p-8 translate-y-[-100%] opacity-0 pointer-events-none transition-all duration-500 ease-in-out md:hidden border-t border-neutral-200/40 dark:border-neutral-800/40">
+        <div id="mobile-menu" class="fixed inset-0 top-20 bg-neutral-50/98 dark:bg-neutral-950/98 backdrop-blur-xl flex flex-col justify-between p-8 translate-y-[-100%] opacity-0 pointer-events-none transition-all duration-500 ease-in-out md:hidden border-t border-neutral-200/40 dark:border-neutral-800/40" role="menu" aria-hidden="true">
             <div class="flex flex-col space-y-6 pt-8 text-center">
                 <a href="#home" onclick="toggleMenu()" class="font-serif text-3xl text-neutral-900 dark:text-white hover:italic">Accueil</a>
                 <a href="#gallery" onclick="toggleMenu()" class="font-serif text-3xl text-neutral-900 dark:text-white hover:italic">Lookbook</a>
@@ -349,17 +360,17 @@
             <!-- RECTIFICATION 2: Remplacement du filtre noir et blanc par une vraie transition de maquillage réaliste (Teint naturel vs Full Glam) -->
             <div class="relative w-full aspect-[14/10] sm:aspect-[16/10] rounded-[24px] sm:rounded-[32px] overflow-hidden select-none shadow-sm cursor-pointer-effect">
                 <!-- Image Après (Full glam maquillée) -->
-                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=1200" alt="Après Mayvana" class="absolute inset-0 w-full h-full object-cover">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=1200" alt="Après Mayvana" loading="lazy" decoding="async" sizes="(max-width: 640px) 100vw, 50vw" srcset="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=400 400w, https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=800 800w, https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=1200 1200w" class="absolute inset-0 w-full h-full object-cover">
                 <div class="absolute top-4 right-4 bg-black/60 text-white text-[9px] sm:text-[10px] uppercase font-semibold px-2.5 py-1 rounded-full tracking-wider backdrop-blur-sm z-30">Après</div>
                 
                 <!-- Image Avant (Teint naturel, sans maquillage lourd) -->
                 <div id="before-image-container" class="absolute inset-y-0 left-0 right-0 overflow-hidden w-1/2 z-10">
-                    <img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&q=80&w=1200" alt="Avant Mayvana" class="absolute inset-y-0 left-0 w-full h-full object-cover">
+                    <img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&q=80&w=1200" alt="Avant Mayvana" loading="lazy" decoding="async" sizes="(max-width: 640px) 100vw, 50vw" srcset="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&q=80&w=400 400w, https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&q=80&w=800 800w, https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&q=80&w=1200 1200w" class="absolute inset-y-0 left-0 w-full h-full object-cover">
                     <div class="absolute top-4 left-4 bg-black/60 text-white text-[9px] sm:text-[10px] uppercase font-semibold px-2.5 py-1 rounded-full tracking-wider backdrop-blur-sm z-30">Avant</div>
                 </div>
 
                 <!-- Range Slider -->
-                <input type="range" min="0" max="100" value="50" id="before-after-slider" class="slider-input absolute inset-0 w-full h-full appearance-none bg-transparent outline-none z-40 cursor-ew-resize">
+                <input type="range" min="0" max="100" value="50" id="before-after-slider" class="slider-input absolute inset-0 w-full h-full appearance-none bg-transparent outline-none z-40 cursor-ew-resize" aria-label="Avant / Après" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
                 <div id="slider-line" class="absolute inset-y-0 left-1/2 w-0.5 bg-white z-20 shadow-[0_0_10px_rgba(0,0,0,0.5)] pointer-events-none"></div>
             </div>
         </section>
@@ -376,7 +387,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
                 <div class="md:col-span-8 rounded-3xl overflow-hidden bg-neutral-100 dark:bg-neutral-900 aspect-[16/10] group relative shadow-sm cursor-pointer-effect">
-                    <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=1000" alt="Editorial" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=1000" alt="Editorial" loading="lazy" decoding="async" sizes="(max-width: 640px) 100vw, 33vw" srcset="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=400 400w, https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=800 800w, https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=1000 1000w" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
                         <span class="text-white text-xs tracking-wider uppercase font-medium">High Glow Editorial</span>
                     </div>
@@ -384,7 +395,7 @@
 
                 <!-- RECTIFICATION 3: Activation réelle de la modale vidéo en cliquant sur le bloc coulisses -->
                 <div onclick="openVideoModal()" class="md:col-span-4 rounded-3xl overflow-hidden bg-neutral-900 aspect-square md:aspect-auto group relative shadow-sm cursor-pointer-effect">
-                    <img src="https://images.unsplash.com/photo-1526045431048-f857369aba09?auto=format&fit=crop&q=80&w=600" alt="Coulisses Mayvana" class="w-full h-full object-cover opacity-60 transition duration-700 group-hover:scale-105">
+                    <img src="https://images.unsplash.com/photo-1526045431048-f857369aba09?auto=format&fit=crop&q=80&w=600" alt="Coulisses Mayvana" loading="lazy" decoding="async" sizes="(max-width: 640px) 100vw, 33vw" srcset="https://images.unsplash.com/photo-1526045431048-f857369aba09?auto=format&fit=crop&q=80&w=400 400w, https://images.unsplash.com/photo-1526045431048-f857369aba09?auto=format&fit=crop&q=80&w=800 800w, https://images.unsplash.com/photo-1526045431048-f857369aba09?auto=format&fit=crop&q=80&w=1200 1200w" class="w-full h-full object-cover opacity-60 transition duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 flex flex-col justify-between p-6 z-10">
                         <span class="bg-white/20 text-white text-[9px] uppercase tracking-widest px-2.5 py-1 rounded-full backdrop-blur-sm self-start font-medium">Live Studio</span>
                         <div class="text-white">
@@ -526,7 +537,10 @@
                         Préférer une réservation WhatsApp
                     </a>
                     
-                    <form id="booking-form" class="space-y-6">
+                    <form id="booking-form" class="space-y-6" action="https://formspree.io/f/your-form-id" method="POST">
+                        <!-- Replace the Formspree endpoint above with your own form ID. -->
+                        <input type="hidden" name="_subject" value="Nouvelle réservation Mayvana">
+                        <input type="hidden" name="_captcha" value="false">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <div>
                                 <label class="block text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2 font-medium">Nom complet</label>
@@ -712,7 +726,7 @@
     </main>
 
     <!-- INTERFACE POPUP DE VALIDATION MODAL UNIQUE COMPLÈTE -->
-    <div id="payment-modal" class="fixed inset-0 bg-neutral-950/60 backdrop-blur-md hidden items-center justify-center p-4 z-50">
+    <div id="payment-modal" class="fixed inset-0 bg-neutral-950/60 backdrop-blur-md hidden items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-hidden="true">
         <!-- Étape 1 : Demande d'autorisation de débit -->
         <div id="modal-step-process" class="glass-card max-w-sm w-full p-8 rounded-[32px] text-center shadow-2xl border border-white/40 block">
             <div id="modal-logo" class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center font-bold text-white text-2xl mb-4 shadow-sm"></div>
@@ -742,7 +756,7 @@
     </div>
 
     <!-- RECTIFICATION 7: Modale Réelle Intégrée pour visionner les Vidéos (Coulisses de Studio) -->
-    <div id="video-modal" class="fixed inset-0 bg-neutral-950/80 backdrop-blur-md hidden items-center justify-center p-4 z-50" onclick="closeVideoModal()">
+    <div id="video-modal" class="fixed inset-0 bg-neutral-950/80 backdrop-blur-md hidden items-center justify-center p-4 z-50" onclick="closeVideoModal()" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="relative w-full max-w-xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
             <!-- Intégration d'une vidéo esthétique d'illustration de maquillage en boucle -->
             <video id="studio-video" class="w-full h-full object-cover" controls loop>
@@ -753,7 +767,7 @@
     </div>
 
     <!-- MODALE GALERIE -->
-    <div id="gallery-modal" class="fixed inset-0 bg-neutral-950/85 backdrop-blur-md hidden items-center justify-center p-4 z-50" onclick="closeGalleryModal()">
+    <div id="gallery-modal" class="fixed inset-0 bg-neutral-950/85 backdrop-blur-md hidden items-center justify-center p-4 z-50" onclick="closeGalleryModal()" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="relative w-full max-w-3xl" onclick="event.stopPropagation()">
             <div class="relative overflow-hidden rounded-3xl bg-black shadow-2xl">
                 <img id="gallery-modal-image" src="" alt="" class="w-full max-h-[82vh] object-contain bg-black">
@@ -933,6 +947,8 @@
                 hTop.style.transform = 'rotate(45deg) translate(5px, 5px)';
                 hMiddle.style.opacity = '0';
                 hBottom.style.transform = 'rotate(-45deg) translate(5px, -5px)';
+                menuBtn.setAttribute('aria-expanded', 'true');
+                mobileMenu.setAttribute('aria-hidden', 'false');
             } else {
                 mobileMenu.classList.remove('mobile-menu-active');
                 mobileMenu.style.transform = 'translateY(-100%)';
@@ -941,6 +957,8 @@
                 hTop.style.transform = 'none';
                 hMiddle.style.opacity = '1';
                 hBottom.style.transform = 'none';
+                menuBtn.setAttribute('aria-expanded', 'false');
+                mobileMenu.setAttribute('aria-hidden', 'true');
             }
         }
         menuBtn.addEventListener('click', toggleMenu);
@@ -953,6 +971,27 @@
             const value = e.target.value;
             beforeContainer.style.width = `${value}%`;
             sliderLine.style.left = `${value}%`;
+            slider.setAttribute('aria-valuenow', value);
+        });
+        // Keyboard support for slider
+        slider.addEventListener('keydown', (e) => {
+            const step = 5;
+            let val = parseInt(slider.value, 10);
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+                val = Math.max(0, val - step);
+                slider.value = val;
+                slider.dispatchEvent(new Event('input'));
+                e.preventDefault();
+            } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+                val = Math.min(100, val + step);
+                slider.value = val;
+                slider.dispatchEvent(new Event('input'));
+                e.preventDefault();
+            } else if (e.key === 'Home') {
+                slider.value = 0; slider.dispatchEvent(new Event('input')); e.preventDefault();
+            } else if (e.key === 'End') {
+                slider.value = 100; slider.dispatchEvent(new Event('input')); e.preventDefault();
+            }
         });
 
         // Activation de la section horaires au choix de date
@@ -1007,10 +1046,12 @@
         const studioVideo = document.getElementById('studio-video');
         function openVideoModal() {
             videoModal.style.display = 'flex';
+            videoModal.setAttribute('aria-hidden', 'false');
             studioVideo.play();
         }
         function closeVideoModal() {
             videoModal.style.display = 'none';
+            videoModal.setAttribute('aria-hidden', 'true');
             studioVideo.pause();
             studioVideo.currentTime = 0;
         }
@@ -1040,12 +1081,14 @@
             modalTitle.innerText = item.dataset.title;
             modalLabel.innerText = item.dataset.label;
             galleryModal.style.display = 'flex';
+            galleryModal.setAttribute('aria-hidden', 'false');
         }
 
         function closeGalleryModal() {
             const galleryModal = document.getElementById('gallery-modal');
             const modalImage = document.getElementById('gallery-modal-image');
             galleryModal.style.display = 'none';
+            galleryModal.setAttribute('aria-hidden', 'true');
             modalImage.src = '';
         }
 
