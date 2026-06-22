@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayvana Makeup | Luxe & Élégance</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            padding-top: 90px;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .logo-lockup {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+            border: 1px solid currentColor;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-style: italic;
+            line-height: 1;
+            position: relative;
+            flex: 0 0 auto;
+        }
+        .logo-mark::after {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px solid currentColor;
+            border-radius: inherit;
+            opacity: 0.18;
+        }
+        .logo-mark-lg {
+            width: 56px;
+            height: 56px;
+            font-size: 28px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            transition: background 0.3s ease, border 0.3s ease;
+        }
+        .dark .glass-card {
+            background: rgba(18, 18, 18, 0.86);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .slider-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            cursor: ew-resize;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+            border: 2px solid #171717;
+        }
+        body.is-loading {
+            overflow: hidden;
+        }
+        #page-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FAF9F8;
+            transition: opacity 0.7s ease, visibility 0.7s ease;
+        }
+        .dark #page-loader {
+            background: #0A0A0A;
+        }
+        #page-loader.loader-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader-mark {
+            position: relative;
+            width: 112px;
+            height: 112px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(23, 23, 23, 0.14);
+            border-radius: 999px;
+        }
+        .dark .loader-mark {
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+        .loader-mark::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            border: 1px solid transparent;
+            border-top-color: #171717;
+            animation: loader-spin 1s linear infinite;
+        }
+        .dark .loader-mark::before {
+            border-top-color: #F5F5F5;
+        }
+        .loader-word {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #171717;
+        }
+        .dark .loader-word {
+            color: #F5F5F5;
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            transition-delay: var(--reveal-delay, 0ms);
+            will-change: opacity, transform;
+        }
+        .scroll-reveal.reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @keyframes loader-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #page-loader,
+            .scroll-reveal,
+            .loader-mark::before {
+                animation: none;
+                transition: none;
+            }
+            .scroll-reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+        @media (min-width: 1024px) {
+            .custom-cursor {
+                width: 20px;
+                height: 20px;
+                border: 2px solid #171717;
+                border-radius: 50%;
+                position: fixed;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 100;
+                transition: width 0.2s, height 0.2s, background-color 0.2s;
+            }
+            .dark .custom-cursor {
+                border-color: #F5F5F5;
+            }
+            .custom-cursor-hover {
+                width: 50px;
+                height: 50px;
+                background-color: rgba(212, 163, 115, 0.2);
+                border-color: transparent;
+            }
+        }
+    </style>
+</head>
+<body class="is-loading bg-[#FAF9F8] text-neutral-800 dark:bg-neutral-950 dark:text-neutral-200 antialiased selection:bg-amber-100 dark:selection:bg-amber-900/40">
+
+    <!-- CHARGEMENT INITIAL -->
+    <div id="page-loader" aria-label="Chargement de Mayvana" role="status">
+        <div class="text-center">
+            <div class="loader-mark mx-auto">
+                <span class="logo-mark logo-mark-lg">M</span>
+            </div>
+            <p class="mt-5 loader-word">Mayvana</p>
+            <p class="mt-3 text-[10px] uppercase tracking-widest text-neutral-400 font-semibold">Studio Makeup Dakar</p>
+        </div>
+    </div>
+
+    <!-- CURSEUR PERSONNALISÉ VISUEL -->
+    <div id="cursor" class="custom-cursor hidden lg:block"></div>
+
+    <!-- NAVIGATION FIXED NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-card border-b border-neutral-200/50 dark:border-neutral-800/40">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            
+            <a href="#home" class="logo-lockup font-serif text-2xl font-semibold tracking-widest uppercase text-neutral-950 dark:text-white cursor-pointer-effect" aria-label="Mayvana Makeup - Accueil">
+                <span class="logo-mark">M</span>
+                <span>Mayvana</span>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-8 uppercase tracking-widest text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+                <a href="#home" class="text-neutral-900 dark:text-white font-semibold border-b border-neutral-950 dark:border-white pb-1 cursor-pointer-effect">01 / Home</a>
+                <a href="#gallery" class="hover:text-neutral-900 dark:hover:text-white transition-colors py-1 cursor-pointer-effect">02 / Lookbook</a>
+                <a href="#realisation-gallery" class="hover:text-neutral-900 dark:hover:text-white transition-colors py-1 cursor-pointer-effect">03 / Galerie</a>
+                <a href="#booking" class="hover:text-neutral-900 dark:hover:text-white transition-colors py-1 cursor-pointer-effect">04 / Réservations</a>
+                <a href="#faq" class="hover:text-neutral-900 dark:hover:text-white transition-colors py-1 cursor-pointer-effect">05 / Questions</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleDarkMode()" class="p-2.5 rounded-full hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 transition cursor-pointer-effect" aria-label="Toggle Night Glam">
+                    <svg id="sun-icon" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                    <svg id="moon-icon" class="w-4 h-4 text-neutral-700 dark:text-neutral-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+
+                <a href="https://wa.me/221770000000?text=Bonjour%20Mayvana%2C%20je%20souhaite%20prendre%20un%20rendez-vous%20maquillage." target="_blank" rel="noopener" class="hidden md:inline-block border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 text-[11px] uppercase tracking-wider px-5 py-3 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all font-medium cursor-pointer-effect">
+                    WhatsApp
+                </a>
+
+                <a href="#booking" class="hidden md:inline-block bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 text-[11px] uppercase tracking-wider px-6 py-3 rounded-full hover:opacity-90 transition-all font-medium cursor-pointer-effect">
+                    Prendre RDV
+                </a>
+
+                <button id="menu-btn" class="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1.5 focus:outline-none z-50" aria-label="Menu">
+                    <span id="hamburger-top" class="w-6 h-0.5 bg-neutral-900 dark:bg-white rounded-full transition-all duration-300 transform origin-center"></span>
+                    <span id="hamburger-middle" class="w-6 h-0.5 bg-neutral-900 dark:bg-white rounded-full transition-all duration-300"></span>
+                    <span id="hamburger-bottom" class="w-6 h-0.5 bg-neutral-900 dark:bg-white rounded-full transition-all duration-300 transform origin-center"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Déroulant Mobile -->
+        <div id="mobile-menu" class="fixed inset-0 top-20 bg-neutral-50/98 dark:bg-neutral-950/98 backdrop-blur-xl flex flex-col justify-between p-8 translate-y-[-100%] opacity-0 pointer-events-none transition-all duration-500 ease-in-out md:hidden border-t border-neutral-200/40 dark:border-neutral-800/40">
+            <div class="flex flex-col space-y-6 pt-8 text-center">
+                <a href="#home" onclick="toggleMenu()" class="font-serif text-3xl text-neutral-900 dark:text-white hover:italic">Accueil</a>
+                <a href="#gallery" onclick="toggleMenu()" class="font-serif text-3xl text-neutral-900 dark:text-white hover:italic">Lookbook</a>
+                <a href="#realisation-gallery" onclick="toggleMenu()" class="font-serif text-3xl text-neutral-900 dark:text-white hover:italic">Galerie</a>
+                <a href="#booking" onclick="toggleMenu()" class="font-serif text-3xl text-neutral-900 dark:text-white hover:italic">Tarifs & RDV</a>
+                <a href="#faq" onclick="toggleMenu()" class="font-serif text-3xl text-neutral-900 dark:text-white hover:italic">FAQ</a>
+                
+                <div class="pt-8">
+                    <a href="#booking" onclick="toggleMenu()" class="inline-block bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 text-xs uppercase tracking-widest px-10 py-4 rounded-full w-full max-w-xs font-medium">
+                        Réserver un créneau
+                    </a>
+                    <a href="https://wa.me/221770000000?text=Bonjour%20Mayvana%2C%20je%20souhaite%20prendre%20un%20rendez-vous%20maquillage." target="_blank" rel="noopener" class="inline-block mt-3 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white text-xs uppercase tracking-widest px-10 py-4 rounded-full w-full max-w-xs font-medium">
+                        Écrire sur WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-neutral-200 dark:border-neutral-800 pt-6 text-center text-xs text-neutral-400 space-y-2">
+                <p>📍 Almadies, Dakar, Sénégal</p>
+                <p class="font-medium text-neutral-600 dark:text-neutral-300">WhatsApp : +221 77 000 00 00</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN WRAPPER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+        
+        <!-- HERO SECTION -->
+        <section id="home" class="relative rounded-[28px] md:rounded-[32px] overflow-hidden min-h-[80vh] sm:min-h-[85vh] flex items-end p-4 sm:p-8 md:p-12 mb-20 shadow-sm bg-neutral-900">
+            <div class="absolute inset-0 bg-cover bg-center opacity-85 transition-transform duration-1000 scale-100 hover:scale-105" style="background-image: url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&q=80&w=1600');"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/30 to-transparent"></div>
+            
+            <div class="relative w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-end z-10">
+                <div class="lg:col-span-7 glass-card p-6 sm:p-8 md:p-12 rounded-3xl text-neutral-900 dark:text-white">
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-widest text-neutral-500 dark:text-neutral-400 font-semibold block mb-3">Studio Privé &amp; Événementiel</span>
+                    <h1 class="text-3xl sm:text-4xl md:text-6xl font-light tracking-tight leading-[1.1] mb-6">
+                        Maquillage premium <br>
+                        <span class="font-serif italic font-normal">pour révéler</span> votre éclat
+                    </h1>
+                    <!-- RECTIFICATION 1: Amélioration du contraste de description en mode sombre -->
+                    <p class="text-xs text-neutral-600 dark:text-neutral-300 max-w-md leading-relaxed">
+                        À Dakar, Mayvana crée des mises en beauté lumineuses, élégantes et longue tenue pour les mariages, shootings, soirées et moments importants.
+                    </p>
+                    <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                        <a href="#booking" class="inline-flex justify-center bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 text-[11px] uppercase tracking-widest px-6 py-3.5 rounded-full font-semibold hover:opacity-90 transition cursor-pointer-effect">
+                            Réserver un créneau
+                        </a>
+                        <a href="https://wa.me/221770000000?text=Bonjour%20Mayvana%2C%20je%20souhaite%20avoir%20les%20disponibilit%C3%A9s." target="_blank" rel="noopener" class="inline-flex justify-center border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white text-[11px] uppercase tracking-widest px-6 py-3.5 rounded-full font-semibold hover:bg-white/50 dark:hover:bg-neutral-900/50 transition cursor-pointer-effect">
+                            WhatsApp direct
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 glass-card p-6 sm:p-8 rounded-3xl text-neutral-900 dark:text-white self-stretch flex flex-col justify-between hidden sm:flex">
+                    <div class="flex text-amber-500 text-xs gap-1 mb-4">★★★★★</div>
+                    <blockquote class="text-xs font-serif italic text-neutral-800 dark:text-neutral-200 leading-relaxed mb-6">
+                        "Le teint a tenu toute la nuit malgré la chaleur de Dakar. Le système de réservation par Wave est tellement pratique, j'ai reçu ma confirmation instantanément."
+                    </blockquote>
+                    <div class="border-t border-neutral-300/50 dark:border-neutral-700/50 pt-4 flex justify-between items-center text-[11px] text-neutral-500 dark:text-neutral-400">
+                        <span>— Nabou S., Dakar</span>
+                        <a href="#booking" class="font-semibold text-neutral-900 dark:text-white uppercase tracking-wider hover:underline cursor-pointer-effect">Réserver →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- POURQUOI MAYVANA -->
+        <section id="why" class="mb-24">
+            <div class="max-w-3xl mb-10">
+                <span class="text-[11px] uppercase tracking-widest text-neutral-400 font-semibold block mb-2">Pourquoi Mayvana</span>
+                <h2 class="text-2xl sm:text-3xl font-serif text-neutral-900 dark:text-white mb-4">Une mise en beauté pensée pour vos vrais moments</h2>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed max-w-2xl">
+                    Le résultat doit être beau en face à face, stable sous la chaleur, et impeccable sur photo comme en vidéo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800 rounded-2xl p-6">
+                    <span class="block text-[10px] uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold mb-4">01</span>
+                    <h3 class="font-serif text-lg text-neutral-900 dark:text-white mb-3">Tenue climat Dakar</h3>
+                    <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">Bases, poudres fines et fixateurs professionnels choisis pour résister à la chaleur, l'humidité et les longues journées.</p>
+                </div>
+                <div class="bg-white dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800 rounded-2xl p-6">
+                    <span class="block text-[10px] uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold mb-4">02</span>
+                    <h3 class="font-serif text-lg text-neutral-900 dark:text-white mb-3">Fini photo & vidéo</h3>
+                    <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">Un teint travaillé pour garder de la dimension, éviter l'effet masque et rester élégant sous les flashs.</p>
+                </div>
+                <div class="bg-white dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800 rounded-2xl p-6">
+                    <span class="block text-[10px] uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold mb-4">03</span>
+                    <h3 class="font-serif text-lg text-neutral-900 dark:text-white mb-3">Expérience privée</h3>
+                    <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">Chaque rendez-vous est préparé selon votre événement, votre carnation, votre tenue et l'intensité souhaitée.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AVANT / APRÈS INTERACTIF -->
+        <section class="mb-24 max-w-4xl mx-auto text-center px-2">
+            <span class="text-[11px] uppercase tracking-widest text-neutral-400 font-semibold block mb-2">L'Art de la Transformation</span>
+            <h2 class="text-2xl sm:text-3xl font-serif text-neutral-900 dark:text-white mb-4">L'Éclat Mayvana</h2>
+            <p class="text-xs text-neutral-500 dark:text-neutral-400 max-w-md mx-auto mb-8">Glissez le curseur central pour apprécier la précision et la luminosité naturelle de notre travail de teint.</p>
+            
+            <!-- RECTIFICATION 2: Remplacement du filtre noir et blanc par une vraie transition de maquillage réaliste (Teint naturel vs Full Glam) -->
+            <div class="relative w-full aspect-[14/10] sm:aspect-[16/10] rounded-[24px] sm:rounded-[32px] overflow-hidden select-none shadow-sm cursor-pointer-effect">
+                <!-- Image Après (Full glam maquillée) -->
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=1200" alt="Après Mayvana" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute top-4 right-4 bg-black/60 text-white text-[9px] sm:text-[10px] uppercase font-semibold px-2.5 py-1 rounded-full tracking-wider backdrop-blur-sm z-30">Après</div>
+                
+                <!-- Image Avant (Teint naturel, sans maquillage lourd) -->
+                <div id="before-image-container" class="absolute inset-y-0 left-0 right-0 overflow-hidden w-1/2 z-10">
+                    <img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&q=80&w=1200" alt="Avant Mayvana" class="absolute inset-y-0 left-0 w-full h-full object-cover">
+                    <div class="absolute top-4 left-4 bg-black/60 text-white text-[9px] sm:text-[10px] uppercase font-semibold px-2.5 py-1 rounded-full tracking-wider backdrop-blur-sm z-30">Avant</div>
+                </div>
+
+                <!-- Range Slider -->
+                <input type="range" min="0" max="100" value="50" id="before-after-slider" class="slider-input absolute inset-0 w-full h-full appearance-none bg-transparent outline-none z-40 cursor-ew-resize">
+                <div id="slider-line" class="absolute inset-y-0 left-1/2 w-0.5 bg-white z-20 shadow-[0_0_10px_rgba(0,0,0,0.5)] pointer-events-none"></div>
+            </div>
+        </section>
+
+        <!-- LOOKBOOK BENTO + COULISSES VIDÉO OPÉRATIONNELLES -->
+        <section id="gallery" class="mb-24">
+            <div class="flex flex-col md:flex-row justify-between items-baseline mb-10 gap-4">
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-neutral-400 font-semibold block mb-2">Portfolio &amp; Coulisses</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif text-neutral-900 dark:text-white">Le Lookbook Mayvana</h2>
+                </div>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400 max-w-xs">Une sélection de créations modernes et un aperçu vidéo immersif de nos techniques en studio.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-8 rounded-3xl overflow-hidden bg-neutral-100 dark:bg-neutral-900 aspect-[16/10] group relative shadow-sm cursor-pointer-effect">
+                    <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=1000" alt="Editorial" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <span class="text-white text-xs tracking-wider uppercase font-medium">High Glow Editorial</span>
+                    </div>
+                </div>
+
+                <!-- RECTIFICATION 3: Activation réelle de la modale vidéo en cliquant sur le bloc coulisses -->
+                <div onclick="openVideoModal()" class="md:col-span-4 rounded-3xl overflow-hidden bg-neutral-900 aspect-square md:aspect-auto group relative shadow-sm cursor-pointer-effect">
+                    <img src="https://images.unsplash.com/photo-1526045431048-f857369aba09?auto=format&fit=crop&q=80&w=600" alt="Coulisses Mayvana" class="w-full h-full object-cover opacity-60 transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 flex flex-col justify-between p-6 z-10">
+                        <span class="bg-white/20 text-white text-[9px] uppercase tracking-widest px-2.5 py-1 rounded-full backdrop-blur-sm self-start font-medium">Live Studio</span>
+                        <div class="text-white">
+                            <div class="w-10 h-10 rounded-full bg-white text-neutral-950 flex items-center justify-center mb-2 shadow-md group-hover:scale-110 transition">▶</div>
+                            <p class="text-xs font-semibold tracking-wide uppercase">Découvrir les coulisses</p>
+                            <p class="text-[10px] text-neutral-300 dark:text-neutral-400">Tutoriels &amp; backstages à Dakar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-4 rounded-3xl overflow-hidden bg-[#EAEFE9] dark:bg-emerald-950/20 aspect-square md:aspect-auto flex items-center justify-center p-8 text-center">
+                    <div>
+                        <span class="text-3xl sm:text-[40px] font-serif italic text-emerald-900 dark:text-emerald-400 block mb-2">100%</span>
+                        <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-emerald-800 dark:text-emerald-300 font-semibold">Produits Haut de Gamme &amp; Fixateurs Pro</p>
+                    </div>
+                </div>
+
+                <div class="md:col-span-8 rounded-3xl overflow-hidden bg-neutral-100 dark:bg-neutral-900 aspect-[16/10] group relative shadow-sm cursor-pointer-effect">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=1000" alt="Wedding Glam" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <span class="text-white text-xs tracking-wider uppercase font-medium">Bridal Prestige Glam</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERIE RÉALISATIONS -->
+        <section id="realisation-gallery" class="mb-24">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-10">
+                <div class="max-w-2xl">
+                    <span class="text-[11px] uppercase tracking-widest text-neutral-400 font-semibold block mb-2">Galerie</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif text-neutral-900 dark:text-white mb-4">Des résultats à explorer de près</h2>
+                    <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                        Parcourez différents rendus Mayvana, du soft glam naturel aux mises en beauté de cérémonie.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2" aria-label="Filtres de galerie">
+                    <button type="button" onclick="filterGallery(this, 'all')" class="gallery-filter bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 border border-neutral-950 dark:border-white text-[10px] uppercase tracking-widest px-4 py-2 rounded-full font-semibold transition cursor-pointer-effect">Tout</button>
+                    <button type="button" onclick="filterGallery(this, 'bride')" class="gallery-filter border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 text-[10px] uppercase tracking-widest px-4 py-2 rounded-full font-semibold hover:border-neutral-400 transition cursor-pointer-effect">Mariée</button>
+                    <button type="button" onclick="filterGallery(this, 'soft')" class="gallery-filter border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 text-[10px] uppercase tracking-widest px-4 py-2 rounded-full font-semibold hover:border-neutral-400 transition cursor-pointer-effect">Soft Glam</button>
+                    <button type="button" onclick="filterGallery(this, 'evening')" class="gallery-filter border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 text-[10px] uppercase tracking-widest px-4 py-2 rounded-full font-semibold hover:border-neutral-400 transition cursor-pointer-effect">Soirée</button>
+                    <button type="button" onclick="filterGallery(this, 'shooting')" class="gallery-filter border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 text-[10px] uppercase tracking-widest px-4 py-2 rounded-full font-semibold hover:border-neutral-400 transition cursor-pointer-effect">Shooting</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <article data-gallery-category="bride" onclick="openGalleryModal(this)" class="gallery-item group relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-900 cursor-pointer shadow-sm cursor-pointer-effect" data-title="Bridal Glow" data-label="Mariée">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=700" alt="Maquillage mariée Mayvana" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-neutral-950/70 to-transparent">
+                        <p class="text-white text-[10px] uppercase tracking-widest font-semibold">Bridal Glow</p>
+                    </div>
+                </article>
+                <article data-gallery-category="soft" onclick="openGalleryModal(this)" class="gallery-item group relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-900 cursor-pointer shadow-sm cursor-pointer-effect" data-title="Fresh Skin" data-label="Soft Glam">
+                    <img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&q=80&w=700" alt="Soft glam naturel Mayvana" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-neutral-950/70 to-transparent">
+                        <p class="text-white text-[10px] uppercase tracking-widest font-semibold">Fresh Skin</p>
+                    </div>
+                </article>
+                <article data-gallery-category="evening" onclick="openGalleryModal(this)" class="gallery-item group relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-900 cursor-pointer shadow-sm cursor-pointer-effect" data-title="Evening Glam" data-label="Soirée">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=700" alt="Maquillage soirée Mayvana" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-neutral-950/70 to-transparent">
+                        <p class="text-white text-[10px] uppercase tracking-widest font-semibold">Evening Glam</p>
+                    </div>
+                </article>
+                <article data-gallery-category="shooting" onclick="openGalleryModal(this)" class="gallery-item group relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-900 cursor-pointer shadow-sm cursor-pointer-effect" data-title="Editorial Skin" data-label="Shooting">
+                    <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=700" alt="Maquillage shooting Mayvana" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-neutral-950/70 to-transparent">
+                        <p class="text-white text-[10px] uppercase tracking-widest font-semibold">Editorial Skin</p>
+                    </div>
+                </article>
+                <article data-gallery-category="soft" onclick="openGalleryModal(this)" class="gallery-item group relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-900 cursor-pointer shadow-sm cursor-pointer-effect" data-title="Day Glow" data-label="Soft Glam">
+                    <img src="https://images.unsplash.com/photo-1526045431048-f857369aba09?auto=format&fit=crop&q=80&w=700" alt="Maquillage lumineux de jour Mayvana" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-neutral-950/70 to-transparent">
+                        <p class="text-white text-[10px] uppercase tracking-widest font-semibold">Day Glow</p>
+                    </div>
+                </article>
+                <article data-gallery-category="bride" onclick="openGalleryModal(this)" class="gallery-item group relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-900 cursor-pointer shadow-sm cursor-pointer-effect" data-title="Royal Bride" data-label="Mariée">
+                    <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&q=80&w=700" alt="Maquillage mariée prestige Mayvana" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-neutral-950/70 to-transparent">
+                        <p class="text-white text-[10px] uppercase tracking-widest font-semibold">Royal Bride</p>
+                    </div>
+                </article>
+                <article data-gallery-category="evening" onclick="openGalleryModal(this)" class="gallery-item group relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-900 cursor-pointer shadow-sm cursor-pointer-effect" data-title="Night Finish" data-label="Soirée">
+                    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&q=80&w=700" alt="Maquillage événement Mayvana" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-neutral-950/70 to-transparent">
+                        <p class="text-white text-[10px] uppercase tracking-widest font-semibold">Night Finish</p>
+                    </div>
+                </article>
+                <article data-gallery-category="shooting" onclick="openGalleryModal(this)" class="gallery-item group relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-900 cursor-pointer shadow-sm cursor-pointer-effect" data-title="Studio Detail" data-label="Shooting">
+                    <img src="https://images.unsplash.com/photo-1515688594390-b649af70d282?auto=format&fit=crop&q=80&w=700" alt="Détail maquillage studio Mayvana" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-neutral-950/70 to-transparent">
+                        <p class="text-white text-[10px] uppercase tracking-widest font-semibold">Studio Detail</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- TÉMOIGNAGES -->
+        <section id="testimonials" class="mb-24">
+            <div class="flex flex-col md:flex-row justify-between items-baseline gap-4 mb-10">
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-neutral-400 font-semibold block mb-2">Avis clientes</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif text-neutral-900 dark:text-white">Elles ont confié leur mise en beauté à Mayvana</h2>
+                </div>
+                <a href="https://wa.me/221770000000?text=Bonjour%20Mayvana%2C%20je%20souhaite%20voir%20vos%20disponibilit%C3%A9s." target="_blank" rel="noopener" class="text-[11px] uppercase tracking-widest font-semibold text-neutral-900 dark:text-white hover:underline cursor-pointer-effect">Demander un créneau</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <article class="bg-white dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800 rounded-2xl p-6">
+                    <div class="text-amber-500 text-xs mb-4">★★★★★</div>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">"Mon maquillage de fiançailles était lumineux sans être trop chargé. Le teint est resté propre jusqu'à la fin de la soirée."</p>
+                    <p class="text-[11px] uppercase tracking-widest text-neutral-400 font-semibold">Awa D. / Fiançailles</p>
+                </article>
+                <article class="bg-white dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800 rounded-2xl p-6">
+                    <div class="text-amber-500 text-xs mb-4">★★★★★</div>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">"J'avais peur de briller avec la chaleur, mais le rendu est resté naturel et très élégant sur les photos."</p>
+                    <p class="text-[11px] uppercase tracking-widest text-neutral-400 font-semibold">Mame S. / Shooting</p>
+                </article>
+                <article class="bg-white dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800 rounded-2xl p-6">
+                    <div class="text-amber-500 text-xs mb-4">★★★★★</div>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">"Très professionnelle, douce, ponctuelle. Le résultat faisait chic, pas déguisé. Exactement ce que je voulais."</p>
+                    <p class="text-[11px] uppercase tracking-widest text-neutral-400 font-semibold">Ndeye B. / Soirée</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- SERVICES, CALENDRIER & RESERVATION AVANCÉE -->
+        <section id="booking" class="bg-white dark:bg-neutral-900 rounded-[28px] md:rounded-[32px] p-6 sm:p-8 md:p-12 shadow-sm border border-neutral-100 dark:border-neutral-800/60 mb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <div class="lg:col-span-7">
+                    <span class="text-[11px] uppercase tracking-widest text-neutral-400 font-semibold block mb-3">Online Booking</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif text-neutral-900 dark:text-white mb-4">Réservez votre mise en beauté</h2>
+                    <p class="text-xs text-neutral-500 dark:text-neutral-400 mb-8 leading-relaxed">
+                        <strong>Réservation instantanée :</strong> Un acompte de <span class="underline font-semibold">5 000 F CFA</span> est requis pour bloquer votre créneau. Le reliquat sera réglé au studio.
+                    </p>
+                    <a href="https://wa.me/221770000000?text=Bonjour%20Mayvana%2C%20je%20souhaite%20prendre%20un%20rendez-vous." target="_blank" rel="noopener" class="inline-flex mb-8 text-[11px] uppercase tracking-widest font-semibold text-neutral-900 dark:text-white border-b border-neutral-900 dark:border-white pb-1 cursor-pointer-effect">
+                        Préférer une réservation WhatsApp
+                    </a>
+                    
+                    <form id="booking-form" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2 font-medium">Nom complet</label>
+                                <input type="text" placeholder="Ex: Aminata Diop" required class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-700 transition">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2 font-medium">Numéro WhatsApp (Pour confirmation)</label>
+                                <input type="tel" placeholder="Ex: 77XXXXXXX" required class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-700 transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2 font-medium">Prestation Souhaitée</label>
+                            <select class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-700 transition text-neutral-700 dark:text-neutral-300">
+                                <option>The Soft Glam — 15 000 F CFA (Teint frais &amp; lumineux)</option>
+                                <option>The Signature Mayvana — 25 000 F CFA (Idéal soirée &amp; événements)</option>
+                                <option>The Royal Bride Pack — 75 000 F CFA (Mariage, Essai inclus)</option>
+                            </select>
+                        </div>
+
+                        <!-- DATE SELECTION -->
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2 font-medium">1. Choisissez une date</label>
+                            <!-- RECTIFICATION 4: Sécurité JavaScript ajoutée plus bas pour empêcher de choisir une date passée -->
+                            <input type="date" id="booking-date" required class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-700 transition text-neutral-600 dark:text-neutral-300">
+                        </div>
+
+                        <!-- CRÉNEAUX HORAIRES -->
+                        <div id="slots-section" class="hidden">
+                            <label class="block text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2 font-medium">2. Heures disponibles pour cette date</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div onclick="selectSlot(this)" class="slot-btn border border-neutral-200 dark:border-neutral-800 text-center py-2.5 rounded-xl text-xs font-medium cursor-pointer transition hover:bg-neutral-50 dark:hover:bg-neutral-800">09:00</div>
+                                <div onclick="selectSlot(this)" class="slot-btn border border-neutral-200 dark:border-neutral-800 text-center py-2.5 rounded-xl text-xs font-medium cursor-pointer transition hover:bg-neutral-50 dark:hover:bg-neutral-800">11:30</div>
+                                <div onclick="selectSlot(this)" class="slot-btn border border-neutral-200 dark:border-neutral-800 text-center py-2.5 rounded-xl text-xs font-medium cursor-pointer transition hover:bg-neutral-50 dark:hover:bg-neutral-800">14:00</div>
+                                <div onclick="selectSlot(this)" class="slot-btn border border-neutral-200 dark:border-neutral-800 text-center py-2.5 rounded-xl text-xs font-medium cursor-pointer transition hover:bg-neutral-50 dark:hover:bg-neutral-800">16:30</div>
+                                <div class="border border-neutral-200 dark:border-neutral-800 text-center py-2.5 rounded-xl text-xs text-neutral-300 dark:text-neutral-700 line-through bg-neutral-100/50 dark:bg-neutral-900/50 cursor-not-allowed">19:00 (Complet)</div>
+                            </div>
+                            <input type="hidden" id="selected-time-slot" required>
+                        </div>
+
+                        <!-- MODES DE PAIEMENT SENEGAL -->
+                        <div class="pt-4">
+                            <label class="block text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3 font-medium">3. Moyen de paiement pour l'acompte</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                                <div id="card-wave" onclick="selectPayment('wave')" class="border-2 border-sky-500 rounded-2xl p-4 flex items-center justify-between cursor-pointer bg-sky-50/20 dark:bg-sky-950/10 transition relative group cursor-pointer-effect">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 bg-[#00A4E4] rounded-xl flex items-center justify-center font-bold text-white text-xl shadow-sm">w</div>
+                                        <div>
+                                            <p class="text-sm font-semibold text-neutral-900 dark:text-white">Wave</p>
+                                            <p class="text-[11px] text-neutral-500 dark:text-neutral-400">Validation instantanée</p>
+                                        </div>
+                                    </div>
+                                    <div id="radio-wave" class="w-4 h-4 rounded-full border-4 border-sky-500 bg-white"></div>
+                                </div>
+
+                                <div id="card-om" onclick="selectPayment('om')" class="border-2 border-neutral-200 dark:border-neutral-800 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-orange-300 transition relative group cursor-pointer-effect">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 bg-[#FF6600] rounded-xl flex flex-col items-center justify-center font-bold text-white text-xs leading-none shadow-sm">
+                                            <span class="text-base">O</span><span class="text-[8px] font-medium">money</span>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-semibold text-neutral-900 dark:text-white">Orange Money</p>
+                                            <p class="text-[11px] text-neutral-500 dark:text-neutral-400">Validation par code OTP</p>
+                                        </div>
+                                    </div>
+                                    <div id="radio-om" class="w-4 h-4 rounded-full border-2 border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900"></div>
+                                </div>
+                            </div>
+
+                            <!-- RECTIFICATION 5: Ajout du champ pour dissocier le numéro de paiement du numéro de contact -->
+                            <div id="payment-phone-container" class="mt-4">
+                                <label id="payment-phone-label" class="block text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2 font-medium">Numéro de débit Wave</label>
+                                <input type="tel" id="payment-phone-input" placeholder="Ex: 77XXXXXXX" required class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-700 transition">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 text-xs font-medium uppercase tracking-widest py-4 rounded-2xl hover:opacity-90 transition shadow-md mt-4 cursor-pointer-effect">
+                            Confirmer et bloquer mon créneau (5 000 F)
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-5 bg-[#FAF7F4] dark:bg-neutral-950 rounded-3xl p-6 sm:p-8 flex flex-col justify-between border border-neutral-200/60 dark:border-neutral-800/60">
+                    <div>
+                        <h3 class="font-serif text-xl text-neutral-900 dark:text-white mb-6">Nos Tarifs &amp; Formules</h3>
+                        <div class="space-y-6">
+                            <div class="border-b border-neutral-200 dark:border-neutral-800 pb-4">
+                                <div class="flex justify-between font-serif text-sm text-neutral-900 dark:text-white mb-1">
+                                    <h4>The Soft Glam</h4>
+                                    <span>15 000 F CFA</span>
+                                </div>
+                                <p class="text-[11px] text-neutral-500 dark:text-neutral-400">Teint frais et lumineux pour vos rendez-vous professionnels ou déjeuners.</p>
+                            </div>
+                            <div class="border-b border-neutral-200 dark:border-neutral-800 pb-4">
+                                <div class="flex justify-between font-serif text-sm text-neutral-900 dark:text-white mb-1">
+                                    <h4>The Signature Mayvana</h4>
+                                    <span>25 000 F CFA</span>
+                                </div>
+                                <p class="text-[11px] text-neutral-500 dark:text-neutral-400">Le combo parfait pour vos soirées, shootings et grands éclats à Dakar.</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-serif text-sm text-neutral-900 dark:text-white mb-1">
+                                    <h4>The Royal Bride Pack</h4>
+                                    <span>75 000 F CFA</span>
+                                </div>
+                                <p class="text-[11px] text-neutral-500 dark:text-neutral-400">L'expérience de mariage absolue. Comprend l'essai privé exclusif en studio.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-neutral-200 dark:border-neutral-800 space-y-2 text-[11px] text-neutral-400">
+                        <p>📍 Studio Privé : Almadies, Dakar, Sénégal</p>
+                        <p class="text-neutral-600 dark:text-neutral-300">💬 Notification de confirmation envoyée automatiquement sur votre WhatsApp après paiement.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INFOS PRATIQUES -->
+        <section id="info" class="mb-24 bg-neutral-950 text-white rounded-[28px] md:rounded-[32px] p-6 sm:p-8 md:p-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-5">
+                    <span class="text-[11px] uppercase tracking-widest text-neutral-400 font-semibold block mb-3">Infos pratiques</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif mb-4">Tout savoir avant votre rendez-vous</h2>
+                    <p class="text-xs text-neutral-400 leading-relaxed">Les détails utiles pour réserver sereinement et arriver dans les meilleures conditions.</p>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="border border-white/10 rounded-2xl p-5">
+                        <h3 class="text-sm font-semibold mb-2">Adresse</h3>
+                        <p class="text-xs text-neutral-400 leading-relaxed">Studio privé aux Almadies, Dakar. L'adresse exacte est envoyée après confirmation du créneau.</p>
+                    </div>
+                    <div class="border border-white/10 rounded-2xl p-5">
+                        <h3 class="text-sm font-semibold mb-2">Horaires</h3>
+                        <p class="text-xs text-neutral-400 leading-relaxed">Du mardi au samedi, de 9h à 18h30. Créneaux événementiels possibles sur demande.</p>
+                    </div>
+                    <div class="border border-white/10 rounded-2xl p-5">
+                        <h3 class="text-sm font-semibold mb-2">Déplacement</h3>
+                        <p class="text-xs text-neutral-400 leading-relaxed">Disponible pour mariages, shootings et événements privés à Dakar selon planning.</p>
+                    </div>
+                    <div class="border border-white/10 rounded-2xl p-5">
+                        <h3 class="text-sm font-semibold mb-2">Annulation</h3>
+                        <p class="text-xs text-neutral-400 leading-relaxed">Prévenez au moins 24h avant le rendez-vous pour déplacer votre créneau selon disponibilités.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="max-w-3xl mx-auto mb-24 px-2">
+            <div class="text-center mb-10">
+                <span class="text-[11px] uppercase tracking-widest text-neutral-400 font-semibold block mb-2">Des réponses à vos questions</span>
+                <h2 class="text-2xl sm:text-3xl font-serif text-neutral-900 dark:text-white">Foire aux questions</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="border border-neutral-200 dark:border-neutral-800 rounded-2xl bg-white dark:bg-neutral-900 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex justify-between items-center font-medium text-sm text-neutral-900 dark:text-white focus:outline-none">
+                        <span>Combien de temps dure une séance de maquillage ?</span>
+                        <span class="faq-icon text-neutral-400 transition-transform duration-300">＋</span>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="px-6 pb-4 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                            Pour les formules Soft Glam et Signature, comptez environ 1h15 de prestation. Pour le Pack Mariée, nous bloquons un créneau exclusif de 2 heures pour prendre tout le temps nécessaire.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="border border-neutral-200 dark:border-neutral-800 rounded-2xl bg-white dark:bg-neutral-900 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex justify-between items-center font-medium text-sm text-neutral-900 dark:text-white focus:outline-none">
+                        <span>Le maquillage résiste-t-il bien au climat et à la chaleur de Dakar ?</span>
+                        <span class="faq-icon text-neutral-400 transition-transform duration-300">＋</span>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="px-6 pb-4 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                            Absolument. Nous utilisons exclusivement des bases matifiantes haut de gamme, des fixateurs professionnels waterproof et des poudres fines adaptés à l'humidité pour garantir une tenue irréprochable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- INTERFACE POPUP DE VALIDATION MODAL UNIQUE COMPLÈTE -->
+    <div id="payment-modal" class="fixed inset-0 bg-neutral-950/60 backdrop-blur-md hidden items-center justify-center p-4 z-50">
+        <!-- Étape 1 : Demande d'autorisation de débit -->
+        <div id="modal-step-process" class="glass-card max-w-sm w-full p-8 rounded-[32px] text-center shadow-2xl border border-white/40 block">
+            <div id="modal-logo" class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center font-bold text-white text-2xl mb-4 shadow-sm"></div>
+            <h3 class="font-serif text-xl mb-2 text-neutral-900 dark:text-white">Validation de l'acompte</h3>
+            <p id="modal-text" class="text-xs text-neutral-500 dark:text-neutral-400 mb-6 leading-relaxed"></p>
+            
+            <div class="bg-white/80 dark:bg-neutral-950/80 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-4 mb-6">
+                <span class="block text-[10px] uppercase font-semibold text-neutral-400 mb-1">Montant sécurisé</span>
+                <span class="text-2xl font-semibold text-neutral-900 dark:text-white">5 000 F CFA</span>
+            </div>
+
+            <div class="flex gap-3">
+                <button type="button" onclick="closeModal()" class="flex-1 bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 text-xs font-semibold py-3.5 rounded-xl transition">Annuler</button>
+                <button type="button" onclick="triggerSuccessScreen()" class="flex-1 bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold py-3.5 rounded-xl transition">J'ai validé</button>
+            </div>
+        </div>
+
+        <!-- RECTIFICATION 6: Écran de Succès Premium (Remplaçant de l'alerte grise et basique du navigateur) -->
+        <div id="modal-step-success" class="glass-card max-w-sm w-full p-8 rounded-[32px] text-center shadow-2xl border border-white/40 hidden">
+            <div class="w-16 h-16 mx-auto bg-emerald-500 text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4 shadow-md animate-bounce">✓</div>
+            <h3 class="font-serif text-2xl mb-2 text-neutral-900 dark:text-white">Créneau Confirmé !</h3>
+            <p class="text-xs text-neutral-500 dark:text-neutral-400 mb-6 leading-relaxed">
+                Votre acompte a été reçu. Votre moment prestige chez Mayvana est officiellement bloqué. Un récapitulatif complet vient d'être envoyé sur votre WhatsApp.
+            </p>
+            <button type="button" onclick="finaliseFormClean()" class="w-full bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold py-3.5 rounded-xl transition">Fermer</button>
+        </div>
+    </div>
+
+    <!-- RECTIFICATION 7: Modale Réelle Intégrée pour visionner les Vidéos (Coulisses de Studio) -->
+    <div id="video-modal" class="fixed inset-0 bg-neutral-950/80 backdrop-blur-md hidden items-center justify-center p-4 z-50" onclick="closeVideoModal()">
+        <div class="relative w-full max-w-xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <!-- Intégration d'une vidéo esthétique d'illustration de maquillage en boucle -->
+            <video id="studio-video" class="w-full h-full object-cover" controls loop>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-putting-on-makeup-close-up-41566-large.mp4" type="video/mp4">
+            </video>
+            <button onclick="closeVideoModal()" class="absolute top-4 right-4 bg-black/50 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold backdrop-blur-sm hover:bg-black">✕</button>
+        </div>
+    </div>
+
+    <!-- MODALE GALERIE -->
+    <div id="gallery-modal" class="fixed inset-0 bg-neutral-950/85 backdrop-blur-md hidden items-center justify-center p-4 z-50" onclick="closeGalleryModal()">
+        <div class="relative w-full max-w-3xl" onclick="event.stopPropagation()">
+            <div class="relative overflow-hidden rounded-3xl bg-black shadow-2xl">
+                <img id="gallery-modal-image" src="" alt="" class="w-full max-h-[82vh] object-contain bg-black">
+                <button type="button" onclick="closeGalleryModal()" class="absolute top-4 right-4 bg-black/55 text-white w-9 h-9 rounded-full flex items-center justify-center font-bold backdrop-blur-sm hover:bg-black">✕</button>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-4 text-white">
+                <div>
+                    <p id="gallery-modal-title" class="font-serif text-xl"></p>
+                    <p id="gallery-modal-label" class="text-[10px] uppercase tracking-widest text-neutral-400 font-semibold mt-1"></p>
+                </div>
+                <a href="#booking" onclick="closeGalleryModal()" class="text-[10px] uppercase tracking-widest font-semibold border border-white/30 px-4 py-2 rounded-full hover:bg-white hover:text-neutral-950 transition">Réserver</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-900 py-12 text-xs text-neutral-400">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10">
+                <div class="lg:col-span-4">
+                    <a href="#home" class="logo-lockup font-serif text-2xl font-semibold tracking-widest uppercase text-neutral-950 dark:text-white cursor-pointer-effect" aria-label="Mayvana Makeup - Accueil">
+                        <span class="logo-mark">M</span>
+                        <span>Mayvana</span>
+                    </a>
+                    <p class="mt-4 max-w-xs text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+                        Studio privé de maquillage premium aux Almadies, Dakar. Teint lumineux, tenue longue durée et expérience personnalisée.
+                    </p>
+                    <div class="flex items-center gap-3 mt-6">
+                        <a href="https://www.instagram.com/mayvana.makeup/" target="_blank" rel="noopener" aria-label="Instagram Mayvana" class="w-10 h-10 rounded-full border border-neutral-200 dark:border-neutral-800 flex items-center justify-center text-neutral-700 dark:text-neutral-300 hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950 transition cursor-pointer-effect">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <circle cx="17.5" cy="6.5" r="1"></circle>
+                            </svg>
+                        </a>
+                        <a href="https://www.tiktok.com/@mayvana.makeup" target="_blank" rel="noopener" aria-label="TikTok Mayvana" class="w-10 h-10 rounded-full border border-neutral-200 dark:border-neutral-800 flex items-center justify-center text-neutral-700 dark:text-neutral-300 hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950 transition cursor-pointer-effect">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M14.5 3c.4 3 2.1 4.8 5.1 5.1v3.4c-1.8.1-3.5-.5-5-1.6v5.9c0 3.1-2.1 5.2-5.2 5.2-2.9 0-5-2-5-4.8 0-3 2.3-5 5.6-4.8v3.5c-1.4-.2-2.2.3-2.2 1.3 0 .8.7 1.4 1.6 1.4 1 0 1.7-.6 1.7-1.9V3h3.4z"></path>
+                            </svg>
+                        </a>
+                        <a href="https://www.snapchat.com/add/mayvana.makeup" target="_blank" rel="noopener" aria-label="Snapchat Mayvana" class="w-10 h-10 rounded-full border border-neutral-200 dark:border-neutral-800 flex items-center justify-center text-neutral-700 dark:text-neutral-300 hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950 transition cursor-pointer-effect">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3.2c2.7 0 4.4 2 4.4 4.9v3.1c0 .7.6 1.1 1.8 1.4-.3 1-1.2 1.7-2.4 2 .5.9 1.3 1.5 2.5 1.9-.8 1.1-2 1.5-3.4 1.3-.8 1.2-1.8 2-2.9 2s-2.1-.8-2.9-2c-1.4.2-2.6-.2-3.4-1.3 1.2-.4 2-1 2.5-1.9-1.2-.3-2.1-1-2.4-2 1.2-.3 1.8-.7 1.8-1.4V8.1c0-2.9 1.7-4.9 4.4-4.9z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <h3 class="text-[11px] uppercase tracking-widest font-semibold text-neutral-900 dark:text-white mb-4">Navigation</h3>
+                    <div class="grid grid-cols-2 gap-3 uppercase tracking-wider text-[10px] font-medium text-neutral-500 dark:text-neutral-400">
+                        <a href="#home" class="hover:text-neutral-900 dark:hover:text-white cursor-pointer-effect">Accueil</a>
+                        <a href="#why" class="hover:text-neutral-900 dark:hover:text-white cursor-pointer-effect">Pourquoi</a>
+                        <a href="#gallery" class="hover:text-neutral-900 dark:hover:text-white cursor-pointer-effect">Lookbook</a>
+                        <a href="#realisation-gallery" class="hover:text-neutral-900 dark:hover:text-white cursor-pointer-effect">Galerie</a>
+                        <a href="#testimonials" class="hover:text-neutral-900 dark:hover:text-white cursor-pointer-effect">Avis</a>
+                        <a href="#booking" class="hover:text-neutral-900 dark:hover:text-white cursor-pointer-effect">Réservation</a>
+                        <a href="#info" class="hover:text-neutral-900 dark:hover:text-white cursor-pointer-effect">Infos</a>
+                        <a href="#faq" class="hover:text-neutral-900 dark:hover:text-white cursor-pointer-effect">FAQ</a>
+                        <a href="https://wa.me/221770000000?text=Bonjour%20Mayvana%2C%20je%20souhaite%20prendre%20un%20rendez-vous." target="_blank" rel="noopener" class="hover:text-neutral-900 dark:hover:text-white cursor-pointer-effect">WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <h3 class="text-[11px] uppercase tracking-widest font-semibold text-neutral-900 dark:text-white mb-4">Nous trouver</h3>
+                    <div class="overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 aspect-[16/10]">
+                        <iframe
+                            title="Carte Mayvana Makeup - Almadies, Dakar"
+                            src="https://www.google.com/maps?q=Almadies%2C%20Dakar%2C%20Senegal&output=embed"
+                            class="w-full h-full border-0"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <p class="mt-3 text-[11px] text-neutral-500 dark:text-neutral-400">Studio privé aux Almadies. Adresse exacte envoyée après confirmation du rendez-vous.</p>
+                </div>
+            </div>
+
+            <div class="border-t border-neutral-200 dark:border-neutral-900 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p>&copy; 2026 Mayvana Makeup. Tous droits réservés.</p>
+                <a href="https://wa.me/221770000000?text=Bonjour%20Mayvana%2C%20je%20souhaite%20avoir%20les%20disponibilit%C3%A9s." target="_blank" rel="noopener" class="uppercase tracking-wider text-[10px] font-semibold text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white cursor-pointer-effect">Réserver sur WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVITY LOGIC -->
+    <script>
+        // Restriction dynamique du calendrier (Empêche la sélection de jours passés)
+        window.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('booking-date');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+            initScrollReveal();
+            window.setTimeout(hidePageLoader, 750);
+        });
+
+        // Chargement initial élégant
+        function hidePageLoader() {
+            const loader = document.getElementById('page-loader');
+            loader.classList.add('loader-hidden');
+            document.body.classList.remove('is-loading');
+        }
+
+        // Apparitions progressives au scroll
+        function initScrollReveal() {
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const revealItems = document.querySelectorAll(
+                'main > section, footer .grid > div, .grid > article, .grid > div'
+            );
+
+            revealItems.forEach((item, index) => {
+                item.classList.add('scroll-reveal');
+                item.style.setProperty('--reveal-delay', `${Math.min(index % 3, 2) * 90}ms`);
+            });
+
+            if (reduceMotion || !('IntersectionObserver' in window)) {
+                revealItems.forEach(item => item.classList.add('reveal-visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.14,
+                rootMargin: '0px 0px -70px 0px'
+            });
+
+            revealItems.forEach(item => observer.observe(item));
+        }
+
+        // Thème Night Glam Toggle
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const sunIcon = document.getElementById('sun-icon');
+            const moonIcon = document.getElementById('moon-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            } else {
+                html.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            }
+        }
+
+        // Curseur fluide
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        document.querySelectorAll('.cursor-pointer-effect').forEach(item => {
+            item.addEventListener('mouseenter', () => cursor.classList.add('custom-cursor-hover'));
+            item.addEventListener('mouseleave', () => cursor.classList.remove('custom-cursor-hover'));
+        });
+
+        // Navigation mobile menu
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hTop = document.getElementById('hamburger-top');
+        const hMiddle = document.getElementById('hamburger-middle');
+        const hBottom = document.getElementById('hamburger-bottom');
+
+        function toggleMenu() {
+            const isOpen = mobileMenu.classList.contains('mobile-menu-active');
+            if (!isOpen) {
+                mobileMenu.classList.add('mobile-menu-active');
+                mobileMenu.style.transform = 'translateY(0)';
+                mobileMenu.style.opacity = '1';
+                mobileMenu.style.pointerEvents = 'auto';
+                hTop.style.transform = 'rotate(45deg) translate(5px, 5px)';
+                hMiddle.style.opacity = '0';
+                hBottom.style.transform = 'rotate(-45deg) translate(5px, -5px)';
+            } else {
+                mobileMenu.classList.remove('mobile-menu-active');
+                mobileMenu.style.transform = 'translateY(-100%)';
+                mobileMenu.style.opacity = '0';
+                mobileMenu.style.pointerEvents = 'none';
+                hTop.style.transform = 'none';
+                hMiddle.style.opacity = '1';
+                hBottom.style.transform = 'none';
+            }
+        }
+        menuBtn.addEventListener('click', toggleMenu);
+
+        // Slider Avant/Après mécanique fluide
+        const slider = document.getElementById('before-after-slider');
+        const beforeContainer = document.getElementById('before-image-container');
+        const sliderLine = document.getElementById('slider-line');
+        slider.addEventListener('input', (e) => {
+            const value = e.target.value;
+            beforeContainer.style.width = `${value}%`;
+            sliderLine.style.left = `${value}%`;
+        });
+
+        // Activation de la section horaires au choix de date
+        const dateInputEl = document.getElementById('booking-date');
+        const slotsSection = document.getElementById('slots-section');
+        const selectedTimeInput = document.getElementById('selected-time-slot');
+
+        dateInputEl.addEventListener('change', () => {
+            if(dateInputEl.value) slotsSection.classList.remove('hidden');
+        });
+
+        function selectSlot(element) {
+            document.querySelectorAll('.slot-btn').forEach(btn => {
+                btn.classList.remove('bg-neutral-950', 'text-white', 'dark:bg-white', 'dark:text-neutral-950');
+                btn.classList.add('border-neutral-200', 'dark:border-neutral-800');
+            });
+            element.classList.remove('border-neutral-200', 'dark:border-neutral-800');
+            element.classList.add('bg-neutral-950', 'text-white', 'dark:bg-white', 'dark:text-neutral-950');
+            selectedTimeInput.value = element.innerText;
+        }
+
+        // Commutateur de Moyen de paiement
+        let selectedMethod = 'wave';
+        function selectPayment(method) {
+            selectedMethod = method;
+            const cardWave = document.getElementById('card-wave');
+            const cardOm = document.getElementById('card-om');
+            const radioWave = document.getElementById('radio-wave');
+            const radioOm = document.getElementById('radio-om');
+            const phoneLabel = document.getElementById('payment-phone-label');
+            const phoneInput = document.getElementById('payment-phone-input');
+            
+            if(method === 'wave') {
+                cardWave.className = "border-2 border-sky-500 rounded-2xl p-4 flex items-center justify-between cursor-pointer bg-sky-50/20 dark:bg-sky-950/10 transition relative group cursor-pointer-effect";
+                cardOm.className = "border-2 border-neutral-200 dark:border-neutral-800 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-orange-300 transition relative group cursor-pointer-effect";
+                radioWave.className = "w-4 h-4 rounded-full border-4 border-sky-500 bg-white";
+                radioOm.className = "w-4 h-4 rounded-full border-2 border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900";
+                phoneLabel.innerText = "Numéro de débit Wave";
+                phoneInput.placeholder = "Ex: 77XXXXXXX";
+            } else {
+                cardWave.className = "border-2 border-neutral-200 dark:border-neutral-800 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-sky-300 transition relative group cursor-pointer-effect";
+                cardOm.className = "border-2 border-orange-500 rounded-2xl p-4 flex items-center justify-between cursor-pointer bg-orange-50/20 dark:bg-orange-950/10 transition relative group cursor-pointer-effect";
+                radioWave.className = "w-4 h-4 rounded-full border-2 border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900";
+                radioOm.className = "w-4 h-4 rounded-full border-4 border-orange-500 bg-white";
+                phoneLabel.innerText = "Numéro de compte Orange Money";
+                phoneInput.placeholder = "Ex: 76XXXXXXX";
+            }
+        }
+
+        // Ouverture de la modale vidéo de studio
+        const videoModal = document.getElementById('video-modal');
+        const studioVideo = document.getElementById('studio-video');
+        function openVideoModal() {
+            videoModal.style.display = 'flex';
+            studioVideo.play();
+        }
+        function closeVideoModal() {
+            videoModal.style.display = 'none';
+            studioVideo.pause();
+            studioVideo.currentTime = 0;
+        }
+
+        // Galerie filtrable et aperçu plein écran
+        function filterGallery(button, category) {
+            document.querySelectorAll('.gallery-filter').forEach(filter => {
+                filter.className = "gallery-filter border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 text-[10px] uppercase tracking-widest px-4 py-2 rounded-full font-semibold hover:border-neutral-400 transition cursor-pointer-effect";
+            });
+            button.className = "gallery-filter bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 border border-neutral-950 dark:border-white text-[10px] uppercase tracking-widest px-4 py-2 rounded-full font-semibold transition cursor-pointer-effect";
+
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                const isVisible = category === 'all' || item.dataset.galleryCategory === category;
+                item.classList.toggle('hidden', !isVisible);
+            });
+        }
+
+        function openGalleryModal(item) {
+            const image = item.querySelector('img');
+            const galleryModal = document.getElementById('gallery-modal');
+            const modalImage = document.getElementById('gallery-modal-image');
+            const modalTitle = document.getElementById('gallery-modal-title');
+            const modalLabel = document.getElementById('gallery-modal-label');
+
+            modalImage.src = image.src;
+            modalImage.alt = image.alt;
+            modalTitle.innerText = item.dataset.title;
+            modalLabel.innerText = item.dataset.label;
+            galleryModal.style.display = 'flex';
+        }
+
+        function closeGalleryModal() {
+            const galleryModal = document.getElementById('gallery-modal');
+            const modalImage = document.getElementById('gallery-modal-image');
+            galleryModal.style.display = 'none';
+            modalImage.src = '';
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeGalleryModal();
+                closeVideoModal();
+            }
+        });
+
+        // Validation Formulaire & Écrans de modale de transaction
+        const form = document.getElementById('booking-form');
+        const modal = document.getElementById('payment-modal');
+        const modalLogo = document.getElementById('modal-logo');
+        const modalText = document.getElementById('modal-text');
+        const processStep = document.getElementById('modal-step-process');
+        const successStep = document.getElementById('modal-step-success');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if(!selectedTimeInput.value) {
+                alert('Veuillez sélectionner un créneau horaire.');
+                return;
+            }
+            processStep.classList.remove('hidden');
+            processStep.classList.add('block');
+            successStep.classList.remove('block');
+            successStep.classList.add('hidden');
+
+            if(selectedMethod === 'wave') {
+                modalLogo.style.backgroundColor = '#00A4E4';
+                modalLogo.innerText = 'w';
+                modalText.innerText = "Une notification push va être envoyée sur l'application Wave liée au numéro saisi pour valider votre transaction d'acompte.";
+            } else {
+                modalLogo.style.backgroundColor = '#FF6600';
+                modalLogo.innerText = 'O';
+                modalText.innerText = "Saisissez le code d'autorisation secret reçu par SMS pour finaliser le transfert de l'acompte.";
+            }
+            modal.style.display = 'flex';
+        });
+
+        function closeModal() { modal.style.display = 'none'; }
+        
+        function triggerSuccessScreen() {
+            processStep.classList.remove('block');
+            processStep.classList.add('hidden');
+            successStep.classList.remove('hidden');
+            successStep.classList.add('block');
+        }
+
+        function finaliseFormClean() {
+            modal.style.display = 'none';
+            form.reset();
+            slotsSection.classList.add('hidden');
+        }
+
+        // Accordéons FAQ
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('.faq-icon');
+            if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+                answer.style.maxHeight = '0px';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                document.querySelectorAll('.faq-answer').forEach(ans => ans.style.maxHeight = '0px');
+                document.querySelectorAll('.faq-icon').forEach(ic => ic.style.transform = 'rotate(0deg)');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                icon.style.transform = 'rotate(45deg)';
+            }
+        }
+    </script>
+</body>
+</html>
